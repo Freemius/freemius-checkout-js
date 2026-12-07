@@ -1,5 +1,6 @@
 import {
     CheckoutPopupArbitraryParams,
+    CheckoutPopupEvents,
     CheckoutPopupOptions,
 } from './contracts/CheckoutPopupOptions';
 
@@ -41,3 +42,24 @@ export type CheckoutOptions = Omit<CheckoutPopupOptions, 'plugin_id'> & {
               product_id?: never;
           }
     );
+
+/**
+ * Options handled by this library rather than the Checkout.
+ */
+export const JS_ONLY_OPTIONS: ReadonlyArray<
+    | keyof CheckoutPopupEvents
+    | 'loadingImageUrl'
+    | 'loadingImageAlt'
+    | 'modal_title'
+> = [
+    'loadingImageUrl',
+    'loadingImageAlt',
+    'modal_title',
+    'cancel',
+    'purchaseCompleted',
+    'success',
+    'track',
+    'afterOpen',
+    'afterClose',
+    'onExitIntent',
+];

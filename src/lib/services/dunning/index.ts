@@ -1,4 +1,4 @@
-import { CheckoutOptions } from '../../types';
+import { CheckoutOptions, JS_ONLY_OPTIONS } from '../../types';
 import { getBoolFromQueryParam } from '../../utils/ops';
 
 export class Dunning {
@@ -43,7 +43,12 @@ export class Dunning {
         searchParams.forEach((value, key) => {
             if (key.startsWith('_fs_')) {
                 const paramKey = key.replace('_fs_', '');
-                params[paramKey] = value;
+
+                if (
+                    !(JS_ONLY_OPTIONS as readonly string[]).includes(paramKey)
+                ) {
+                    params[paramKey] = value;
+                }
             }
         });
 
