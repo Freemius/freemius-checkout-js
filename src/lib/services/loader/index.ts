@@ -20,7 +20,11 @@ export class Loader implements ILoader {
 
         this.loaderElement = document.createElement('div');
         this.loaderElement.id = this.loaderElementId;
-        this.loaderElement.innerHTML = `<img src="${imageUrl}" alt="${altText}" />`;
+
+        const image = document.createElement('img');
+        image.src = imageUrl;
+        image.alt = altText;
+        this.loaderElement.appendChild(image);
 
         this.style.addStyle(this.getStyle());
     }
